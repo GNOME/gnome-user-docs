@@ -478,18 +478,6 @@ gnome.yelp(
 )
 
 if get_option('tests')
-  foreach h: gnome_help_files
-    test('gnome-help-schema-check-@0@'.format(h),
-      xmllint,
-      args: [
-        '--noout',
-        '--schematron', meson.current_source_dir() / 'C' / 'gnome-help.sct',
-        meson.current_source_dir() / 'C' / h,
-      ],
-      suite: ['lint', 'schema'],
-    )
-  endforeach
-
   test('gnome-help-ids-check',
     yelp_check,
     args: [

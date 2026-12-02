@@ -3,7 +3,6 @@ project('gnome-user-docs',
   meson_version: '>= 1.7',
 )
 
-xmllint = find_program('xmllint', required: get_option('tests'))
 yelp_check = find_program('yelp-check', required: get_option('tests'))
 
 gnome = import('gnome')
