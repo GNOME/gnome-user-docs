@@ -99,4 +99,19 @@ if get_option('tests')
     ],
     suite: ['lint', 'yelp'],
   )
+
+  foreach check: [
+    'sysadmin-info-legal-no',
+    'sysadmin-desc',
+    'sysadmin-desc-punc',
+  ]
+    test('sysadmin-help-@0@'.format(check),
+      yelp_check,
+      args: [
+        check,
+        meson.current_source_dir() / 'C',
+      ],
+      suite: ['lint', 'style'],
+    )
+  endforeach
 endif

@@ -513,4 +513,23 @@ if get_option('tests')
     ],
     suite: ['lint', 'yelp'],
   )
+
+  foreach check: [
+    'gnome-info-legal-xi',
+    'gnome-info-legal-no',
+    'gnome-desc',
+    'gnome-desc-punc',
+    'gnome-no-desc-link',
+    'gnome-trail-title',
+    'gnome-no-ascii-quotes',
+  ]
+    test('gnome-help-@0@'.format(check),
+      yelp_check,
+      args: [
+        check,
+        meson.current_source_dir() / 'C',
+      ],
+      suite: ['lint', 'style'],
+    )
+  endforeach
 endif
