@@ -57,11 +57,25 @@ them. To do so, you need to have the RELAX NG schemas for Mallard installed on
 your system. For validation, run `yelp-check validate`, for example:
 
 ```bash
-yelp-check validate gnome-help/C/*.page
+yelp-check validate gnome-help/C
 ```
 
-Note that `yelp-check` reads a guide-specific configuration in `gnome-help/C/.yelp-tools.cfg`
-before validating pages in `gnome-help/C/`.
+Note that `yelp-check` reads a guide-specific configuration (`.yelp-tools.cfg`)
+from the guide directory. Pass the guide directory, not a file glob, so that
+`yelp-check` finds the configuration.
+
+To run the additional style checks, use `meson test -C _build --suite style`, or
+run a single check with `yelp-check`, for example:
+
+```bash
+yelp-check gnome-desc gnome-help/C
+```
+
+Or:
+
+```bash
+yelp-check sysadmin-desc system-admin-guide/C
+```
 
 To download and register all available Mallard schemas for your local user in
 case you do not have them already installed, you can use the helper script:
