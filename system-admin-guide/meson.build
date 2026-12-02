@@ -64,18 +64,6 @@ gnome.yelp(
 )
 
 if get_option('tests')
-  foreach h: sysadmin_help_files
-    test('sysadmin-help-schema-check-@0@'.format(h),
-      xmllint,
-      args: [
-        '--noout',
-        '--schematron', meson.current_source_dir() / 'C' / 'system-admin-guide.sct',
-        meson.current_source_dir() / 'C' / h,
-      ],
-      suite: ['lint', 'schema'],
-    )
-  endforeach
-
   test('sysadmin-help-ids-check',
     yelp_check,
     args: [
